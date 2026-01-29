@@ -1,0 +1,181 @@
+:root {
+  /* Colors */
+  --bg-dark: #0f172a;
+  --bg-card: rgba(255, 255, 255, 0.08);
+  --bg-card-hover: rgba(255, 255, 255, 0.12);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --primary: #8b5cf6;
+  --primary-glow: rgba(139, 92, 246, 0.4);
+  --accent-pink: #d946ef;
+  --accent-blue: #0ea5e9;
+  --success: #10b981;
+  --danger: #ef4444;
+
+  /* Glassmorphism */
+  --glass-blur: blur(16px) saturate(180%);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Blobs */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(100px);
+}
+
+body::before {
+  background: var(--primary);
+  top: -100px;
+  left: -100px;
+  opacity: 0.3;
+}
+
+body::after {
+  background: var(--accent-pink);
+  bottom: -100px;
+  right: -100px;
+  opacity: 0.2;
+}
+
+/* Main Container */
+.app-container {
+  width: 100%;
+  max-width: 450px;
+  /* Base for mobile */
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  transition: max-width 0.3s ease;
+}
+
+/* Breakpoints */
+
+/* Tablet */
+@media (min-width: 481px) {
+  .app-container {
+    max-width: 600px;
+    padding: 3rem 2rem;
+  }
+
+  .app-header h1 {
+    font-size: 3rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .app-container {
+    max-width: 800px;
+    padding: 4rem 3rem;
+    gap: 2.5rem;
+  }
+
+  .app-header h1 {
+    font-size: 3.5rem;
+  }
+
+  .app-header .subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+#root {
+  width: 100%;
+}
+
+/* Global Glass Utility */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #fff, var(--text-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+
+.app-header .subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.app-footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

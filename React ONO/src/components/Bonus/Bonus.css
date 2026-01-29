@@ -1,0 +1,21 @@
+.bonus-btn {
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.bonus-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+}
+
+@media (min-width: 481px) {
+    .bonus-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,38 @@
+.counter-container {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.counter-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.counter-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.counter-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+@media (min-width: 481px) {
+    .counter-container {
+        gap: 2rem;
+    }
+
+    .counter-value {
+        font-size: 1.5rem;
+    }
+
+    .counter-label {
+        font-size: 0.8rem;
+    }
+}

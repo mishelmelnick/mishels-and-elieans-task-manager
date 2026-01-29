@@ -1,0 +1,108 @@
+.mission-item {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    transition: all 0.3s ease;
+}
+
+.mission-item:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+.mission-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.checkbox.checked {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.check-mark {
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.mission-text {
+    font-size: 1rem;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.mission-item.finished .mission-text {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+.mission-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.icon-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.delete-btn:hover {
+    color: var(--danger);
+}
+
+.edit-btn:hover {
+    color: var(--accent-blue);
+}
+
+/* Tablet and Desktop Adjustments */
+@media (min-width: 481px) {
+    .mission-item {
+        padding: 1.25rem;
+    }
+
+    .mission-text {
+        font-size: 1.1rem;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 769px) {
+    .mission-item {
+        padding: 1.5rem;
+    }
+}

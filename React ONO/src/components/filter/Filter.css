@@ -1,0 +1,38 @@
+.filter-container {
+    margin: 1rem 0;
+}
+
+.filter-buttons {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 16px;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Hide scrollbar for cleaner look */
+}
+
+.filter-buttons::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 0.6rem 0.5rem;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
